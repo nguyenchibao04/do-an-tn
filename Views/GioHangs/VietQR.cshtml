@@ -1,0 +1,35 @@
+﻿@{
+    ViewBag.Title = "Thanh toán VietQR";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    decimal soTien = ViewBag.SoTien != null ? (decimal)ViewBag.SoTien : 0;
+    string noiDung = ViewBag.NoiDung ?? "";
+    string stk = ViewBag.Stk ?? "";
+    string chuTk = ViewBag.ChuTk ?? "";
+    string bank = ViewBag.Bank ?? "mbbank"; // viết thường để nhúng vào API
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <h2 class="mb-4">Thanh toán bằng QR Code</h2>
+            <p><strong>Ngân hàng:</strong> @bank.ToUpper()</p>
+            <p><strong>Số tài khoản:</strong> @stk</p>
+            <p><strong>Chủ tài khoản:</strong> @chuTk</p>
+            <p><strong>Số tiền cần thanh toán:</strong> @soTien.ToString("#,##0") đ</p>
+            <p><strong>Nội dung chuyển khoản:</strong> @noiDung</p>
+
+            
+                <img src="https://img.vietqr.io/image/MB-0384387378-compact2.png?amount=@soTien&addInfo=@Uri.EscapeDataString(noiDung)&accountName=Nguyen%20Chi%20Bao"
+                     alt="QR Thanh toán" style="width:400px;margin-left:80px" />
+            
+
+            <div class="alert alert-info mt-4">
+                Quét mã QR trên để thanh toán.
+                Thông tin số tiền và nội dung đã có sẵn, bạn chỉ cần xác nhận trong app ngân hàng.
+            </div>
+
+            <a href="@Url.Action("Index", "DonHangs")" class="btn btn-success mt-3">Xem đơn hàng của tôi</a>
+        
+        </div>
+    </div>
+</div>
