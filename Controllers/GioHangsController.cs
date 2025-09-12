@@ -9,6 +9,7 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using WebApplication17.Models;
+using WebApplication17.PayMethod;
 
 namespace WebApplication17.Controllers
 {
@@ -85,7 +86,7 @@ namespace WebApplication17.Controllers
 
             foreach (var item in gioHangs.Where(g => g.makhachhang == taikhoan.makhachhang))
             {
-                // ✅ Lấy giá trong giỏ hàng (đã cộng option)
+                //  Lấy giá trong giỏ hàng (đã cộng option)
                 TienHang += (decimal)item.giaban * item.soluong;
                 PhiVanChuyen += 30000 * item.soluong; // mỗi máy tính 30k
             }
@@ -113,7 +114,7 @@ namespace WebApplication17.Controllers
             // Tính tổng tiền sản phẩm và phí vận chuyển
             foreach (var item in dssp)
             {
-                // ✅ Lấy giá trong giỏ hàng (đã cộng option)
+                // Lấy giá trong giỏ hàng (đã cộng option)
                 tongTienSanPham += (decimal)(item.giaban * item.soluong);
 
                 // Tính phí vận chuyển dựa trên tỉnh/thành phố
@@ -126,9 +127,10 @@ namespace WebApplication17.Controllers
 
                 // Chuỗi HTML sản phẩm cho email
                 strSanPham += "<tr>";
-                strSanPham += $"<td>{item.SanPham.tensp}</td>";
+                strSanPham += $"<td>{item.SanPham.tensp}<br/><small>{item.CauHinhThem}</small></td>";
                 strSanPham += $"<td>{item.soluong}</td>";
                 strSanPham += $"<td>{item.giaban:#,##0}</td>";
+                
                 strSanPham += "</tr>";
             }
 
@@ -180,10 +182,7 @@ namespace WebApplication17.Controllers
             db.SaveChanges();
             Session["giohang"] = 0;
 
-            if (phuongThucTT == "banking")
-            {
-                return RedirectToAction("VietQR", "GioHangs", new { id = donHang.madonhang });
-            }
+           
             // Gửi email như cũ
             string contentCustomer = System.IO.File.ReadAllText(Server.MapPath("~/Content/Template/send2.html"));
             contentCustomer = contentCustomer.Replace("{{madon}}", donHang.madonhang.ToString());
@@ -202,6 +201,10 @@ namespace WebApplication17.Controllers
                 contentCustomer,
                 taikhoan.email
             );
+            if (phuongThucTT == "banking")
+            {
+                return RedirectToAction("ThanhToanVNPay", "GioHangs", new { id = donHang.madonhang });
+            }
 
             return RedirectToAction("Index", "DonHangs");
         }
@@ -220,7 +223,7 @@ namespace WebApplication17.Controllers
             decimal tongTien = 0;
             foreach (var item in gioHang)
             {
-                // ✅ Lấy giá trong giỏ hàng (đã cộng option)
+                // Lấy giá trong giỏ hàng (đã cộng option)
                 tongTien += (decimal)(item.giaban * item.soluong);
             }
 
@@ -236,22 +239,86 @@ namespace WebApplication17.Controllers
 
             
 
-        public ActionResult VietQR(int id)
+        
+
+        public ActionResult ThanhToanVNPay(int id)
         {
             var donHang = db.DonHang.Find(id);
-            if (donHang == null)
+            if (donHang == null) return HttpNotFound();
+
+            string vnp_Returnurl = ConfigurationManager.AppSettings["vnp_Returnurl"];
+            string vnp_Url = ConfigurationManager.AppSettings["vnp_Url"];
+            string vnp_TmnCode = ConfigurationManager.AppSettings["vnp_TmnCode"];
+            string vnp_HashSecret = ConfigurationManager.AppSettings["vnp_HashSecret"];
+
+            var vnpay = new VnPayLibrary();
+
+            vnpay.AddRequestData("vnp_Version", VnPayLibrary.VERSION);
+            vnpay.AddRequestData("vnp_Command", "pay");
+            vnpay.AddRequestData("vnp_TmnCode", vnp_TmnCode);
+            vnpay.AddRequestData("vnp_Amount", ((donHang.tongtien ?? 0) * 100).ToString());
+            vnpay.AddRequestData("vnp_CreateDate", DateTime.Now.ToString("yyyyMMddHHmmss"));
+            vnpay.AddRequestData("vnp_CurrCode", "VND");
+            vnpay.AddRequestData("vnp_IpAddr", Utils.GetIpAddress());
+            vnpay.AddRequestData("vnp_Locale", "vn");
+            vnpay.AddRequestData("vnp_OrderInfo", "Thanh toan don hang #" + donHang.madonhang);
+            vnpay.AddRequestData("vnp_OrderType", "other");
+            vnpay.AddRequestData("vnp_ReturnUrl", vnp_Returnurl);
+            vnpay.AddRequestData("vnp_TxnRef", donHang.madonhang.ToString());
+
+            string paymentUrl = vnpay.CreateRequestUrl(vnp_Url, vnp_HashSecret);
+
+            return Redirect(paymentUrl);
+        }
+        public ActionResult ReturnVNPay()
+        {
+            var vnpayData = Request.QueryString;
+            VnPayLibrary vnpay = new VnPayLibrary();
+
+            foreach (string s in vnpayData)
             {
-                return HttpNotFound();
+                if (!string.IsNullOrEmpty(s) && s.StartsWith("vnp_"))
+                {
+                    vnpay.AddResponseData(s, vnpayData[s]);
+                }
             }
 
-            ViewBag.SoTien = donHang.tongtien ?? 0;
-            ViewBag.NoiDung = "DH" + donHang.madonhang; // nội dung CK là mã đơn hàng
-            ViewBag.Stk = "0384387378";              // số tài khoản nhận
-            ViewBag.ChuTk = "Nguyen Chi Bao";            // chủ tài khoản
-            ViewBag.Bank = "MBBank";
+            string hashSecret = ConfigurationManager.AppSettings["vnp_HashSecret"];
+            string vnp_SecureHash = vnpayData["vnp_SecureHash"];
+            bool checkSignature = vnpay.ValidateSignature(vnp_SecureHash, hashSecret);
+
+            if (checkSignature)
+            {
+                string responseCode = vnpay.GetResponseData("vnp_ResponseCode");
+                string orderId = vnpay.GetResponseData("vnp_TxnRef");
+
+                if (responseCode == "00")
+                {
+                    // ✅ Thanh toán thành công
+                    var donhang = db.DonHang.Find(int.Parse(orderId));
+                    if (donhang != null)
+                    {
+                        donhang.trangthai = TrangThaiDonHang.DaThanhToan;
+                        db.SaveChanges();
+                    }
+
+                    ViewBag.Message = "Thanh toán thành công! Đơn hàng #" + orderId + " đã được duyệt.";
+                }
+                else
+                {
+                    ViewBag.Message = "Thanh toán thất bại. Mã lỗi: " + responseCode;
+                }
+            }
+            else
+            {
+                ViewBag.Message = "Sai chữ ký VNPay, không xác thực được giao dịch!";
+            }
 
             return View();
         }
+
+
+
 
     }
 }

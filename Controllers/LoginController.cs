@@ -41,7 +41,7 @@ namespace WebApplication17.Controllers
             }
 
             // user thường
-            Session["ma"] = user.makhachhang; // dùng chung "ma" như lúc SignOut xóa
+            Session["ma"] = user.makhachhang; 
             Session["hoten"] = user.hoten;
             Session["giohang"] = db.GioHang.Where(s => s.makhachhang == user.makhachhang).Count();
             Session.Timeout = 100;
@@ -141,7 +141,7 @@ namespace WebApplication17.Controllers
 
             try
             {
-                // Gửi mail (tận dụng MailHelper)
+                // Gửi mail (MailHelper)
                 WebApplication17.Common.MailHelper.sendEmail(
                     "TTGShop",
                     "Mật khẩu mới",

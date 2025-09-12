@@ -42,11 +42,14 @@
                                             <tr>
                                                 <td class="product-col">
                                                     <div class="product">
-                                                        <figure class="product-media">
-                                                            <a href="#">
-                                                                <img src="@Url.Content("~/wwwroot/images/" + item.SanPham.hinhanh)" alt="Product image">
-                                                            </a>
-                                                        </figure>
+                                                    <figure class="product-media">
+                                                        <a href="#">
+                                                            @{
+                                                                var firstImg = item.SanPham.hinhanh?.Split(';')[0]; // tách ảnh đầu tiên
+                                                            }
+                                                            <img src="@Url.Content("~/wwwroot/images/" + firstImg)" alt="Product image">
+                                                        </a>
+                                                    </figure>
                                                         <h3 class="product-title">
                                                             <a href="#">@item.SanPham.tensp</a>
                                                         </h3>

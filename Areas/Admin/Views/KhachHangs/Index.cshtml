@@ -19,7 +19,6 @@
         </li>
     </ul>
     <ul class="navbar-nav ml-auto">
-        <!-- Navbar Search -->
         <li class="nav-item">
             <a class="nav-link" data-widget="navbar-search" href="#" role="button">
                 <i class="fas fa-search"></i>
@@ -73,12 +72,10 @@
                 </ol>
             </div>
         </div>
-    </div><!-- /.container-fluid -->
+    </div>
 </section>
 
 <section class="content">
-
-    <!-- Default box -->
     <div class="card">
         <div class="card-header">
             <h3 class="card-title" style="padding-right:20px"><b>Danh sách tài khoản</b></h3>
@@ -140,7 +137,6 @@
                                 @Html.Raw(new string('*', item.matkhau.Length))
                             </td>
                             <td>
-                                @*Html.DisplayFor(modelItem => item.diachi)*@
                                 @{
                                     string dc = " " + item.thon + ", " + item.xa + ", " + item.huyen + ", " + item.tinh;
                                 }

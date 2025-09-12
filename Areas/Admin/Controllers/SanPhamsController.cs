@@ -32,7 +32,7 @@ namespace WebApplication17.Areas.Admin.Controllers
                 ViewBag.SelectedHang = hangName;
             }
 
-            // Lọc hot deal (giả sử có cột IsHotDeal kiểu bool trong bảng SanPham)
+            // Lọc hot deal 
             if (isHotDeal == true)
             {
                 sanPhams = sanPhams.Where(sp => sp.IsHotDeal == true);
@@ -77,9 +77,7 @@ namespace WebApplication17.Areas.Admin.Controllers
             return View();
         }
 
-        // POST: Admin/SanPhams/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to, for 
-        // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
+        // POST: Admin/SanPhams/Create  
         [HttpPost]
         [ValidateInput(false)]
         [ValidateAntiForgeryToken]
@@ -101,7 +99,7 @@ namespace WebApplication17.Areas.Admin.Controllers
                             string filepath = Server.MapPath("~/wwwroot/images/" + filename);
 
                             file.SaveAs(filepath);
-                            fileNames.Add(filename); // chỉ lưu tên file (hoặc đường dẫn nếu muốn)
+                            fileNames.Add(filename); 
                         }
                     }
 
@@ -149,8 +147,6 @@ namespace WebApplication17.Areas.Admin.Controllers
         }
 
         // POST: Admin/SanPhams/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to, for 
-        // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateInput(false)]
         [ValidateAntiForgeryToken]
@@ -213,9 +209,6 @@ namespace WebApplication17.Areas.Admin.Controllers
             return View(sanPham);
         }
 
-        // POST: Admin/SanPhams/Delete/5
-        //[HttpPost, ActionName("Delete")]
-        //[ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
         {
             SanPham sanPham = db.SanPham.Find(id);

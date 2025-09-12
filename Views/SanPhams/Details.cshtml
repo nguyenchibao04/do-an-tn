@@ -8,7 +8,7 @@
 
 <div class="page-wrapper">
     <main class="main">
-        <!-- 🥖 Breadcrumb -->
+        <!-- Breadcrumb -->
         <nav aria-label="breadcrumb" class="breadcrumb-nav border-0 mb-0">
             <div class="container d-flex align-items-center">
                 <ol class="breadcrumb"></ol>
@@ -17,13 +17,13 @@
 
         <div class="mt-3"></div>
 
-        <!-- 📦 Nội dung -->
+        <!-- Nội dung -->
         <div class="page-content">
             <div class="container">
                 <!-- 🔝 Thông tin chi tiết sản phẩm -->
                 <div class="product-details-top">
                     <div class="row">
-                        <!-- 📸 Hình ảnh -->
+                        <!-- Hình ảnh -->
                         <div class="col-md-4">
                             <div class="product-gallery">
                                 <figure class="product-main-image">
@@ -59,7 +59,7 @@
                         </div>
 
 
-                        <!-- 🔍 Modal Zoom -->
+                        <!--  Modal Zoom -->
                         <div class="modal fade" id="imageZoomModal" tabindex="-1" role="dialog">
                             <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
                                 <div class="modal-content bg-transparent border-0 shadow-none">
@@ -70,7 +70,7 @@
                             </div>
                         </div>
 
-                        <!-- ℹ️ Thông tin sản phẩm -->
+                        <!--  Thông tin sản phẩm -->
                         <div class="col-md-5">
                             <div class="product-details">
                                 <h1 class="product-title">@Html.DisplayFor(model => model.tensp)</h1>
@@ -98,7 +98,7 @@
                                     </select>
                                 </div>
 
-                                <!-- 🏬 Kho -->
+                                <!--  Kho -->
                                 <div class="details-filter-row details-row-size">
                                     <label>Kho: </label>
                                     <div class="product-nav product-nav-thumbs">
@@ -106,7 +106,7 @@
                                     </div>
                                 </div>
 
-                                <!-- 🔢 Số lượng -->
+                                <!--  Số lượng -->
                                 <div class="details-filter-row details-row-size">
                                     <label for="qty">Số lượng:</label>
                                     <div class="product-details-quantity">
@@ -122,7 +122,7 @@
                                     </div>
                                 </div>
 
-                                <!-- 🛒 Nút hành động -->
+                                <!-- Nút hành động -->
                                 <div class="product-details-action">
                                     <button class="btn-product btn-cart" data-product-id="@Model.masp">
                                         <span>Thêm vào giỏ hàng</span>
@@ -136,7 +136,7 @@
                             </div>
                         </div>
 
-                        <!-- 📋 Chính sách -->
+                        <!--  Chính sách -->
                         <div class="col-md-3">
                             <div class="card h-100 shadow-sm">
                                 <div class="card-body">
@@ -155,7 +155,7 @@
                     </div>
                 </div>
 
-                <!-- 📑 Tab mô tả -->
+                <!--  Tab mô tả -->
                 <div class="product-details-tab">
                     <ul class="nav nav-pills justify-content-center" role="tablist">
                         <li class="nav-item">
@@ -181,7 +181,7 @@
                 </div>
 
 
-                <!-- 🔄 Gợi ý sản phẩm -->
+                <!--  Gợi ý sản phẩm -->
                 <h2 class="title text-center mb-4">GỢI Ý SẢN PHẨM</h2>
                 <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow"
                      data-toggle="owl"
@@ -250,7 +250,7 @@
     </main>
 </div>
 
-<!-- 🔝 Back to top -->
+<!--  Back to top -->
 <button id="scroll-top" title="Back to Top"><i class="icon-arrow-up"></i></button>
 
 <script>
@@ -322,10 +322,9 @@
             $('#imageZoomModal').modal('show');
         });
 
-        // ====== PRICE LOGIC ======
-        // basePrice: giá gốc (Model.giaban)
+ 
         const basePrice = @((Model.giaban ?? 0));
-        // isHotDeal: boolean literal true/false rendered correctly by Razor
+     
         const isHotDeal = @(Model.IsHotDeal == true ? "true" : "false");
 
         // Nếu là hotdeal: giảm 10% trên basePrice, lưu vào discountedBase
@@ -346,7 +345,7 @@
             // Giá hiển thị cuối = (giá đã giảm nếu có) + option
             const finalPrice = discountedBase + ramExtra + ssdExtra;
 
-            // Giá gốc (gạch) phải luôn hiển thị basePrice (không + option)
+            // Giá gốc phải luôn hiển thị basePrice 
             if (isHotDeal === true) {
                 $('#original-price').text(basePrice.toLocaleString('vi-VN') + " đ").show();
             } else {
@@ -356,7 +355,7 @@
             $('#final-price').text(finalPrice.toLocaleString('vi-VN') + " đ");
         }
 
-        // gọi ngay khi load để đồng bộ initial render
+        // gọi ngay khi load 
         updatePrice();
         // và khi đổi option
         $('#ramOption, #ssdOption').on('change', updatePrice);
@@ -364,7 +363,7 @@
     }); // end document.ready
     function changeMainImage(src) {
         const mainImg = document.getElementById('product-zoom');
-        mainImg.style.opacity = "0";  // mờ dần
+        mainImg.style.opacity = "0";  
         setTimeout(() => {
             mainImg.src = src;
             mainImg.style.opacity = "1"; // hiện lại

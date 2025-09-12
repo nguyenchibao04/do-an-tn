@@ -53,8 +53,6 @@ namespace WebApplication17.Areas.Admin.Controllers
         }
 
         // POST: Admin/TinTucs/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to, for 
-        // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [ValidateInput(false)]  // Cho phép HTML
@@ -109,11 +107,9 @@ namespace WebApplication17.Areas.Admin.Controllers
         }
 
         // POST: Admin/TinTucs/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to, for 
-        // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [ValidateInput(false)]  // Cho phép HTML
+        [ValidateInput(false)]  
         
         public ActionResult Edit([Bind(Include = "matintuc,tieude,hinhanh,gioithieu,trangthai,makhachhang,noidung")] TinTuc tinTuc)
         {
@@ -176,9 +172,7 @@ namespace WebApplication17.Areas.Admin.Controllers
             return View(tinTuc);
         }
 
-        // POST: Admin/TinTucs/Delete/5
-        //[HttpPost, ActionName("Delete")]
-        //[ValidateAntiForgeryToken]
+ 
         public ActionResult DeleteConfirmed(int id)
         {
             TinTuc tinTuc = db.TinTuc.Find(id);

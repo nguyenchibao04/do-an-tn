@@ -353,3 +353,23 @@ main {
         main ul li {
             list-style-type: disc;
         }
+
+
+/*New*/
+
+
+.donhangchitiet {
+    font-weight: normal;
+    color: #333;
+    text-decoration: none;
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+    .donhangchitiet:hover {
+        font-weight: bold; /* chữ đậm */
+        background-color: #f0c040; /* màu vàng nhẹ khi hover */
+        color: #000; /* chữ đen nổi bật */
+    }

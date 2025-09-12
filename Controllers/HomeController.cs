@@ -18,42 +18,40 @@ namespace WebApplication17.Controllers
     {
         private Model1 db = new Model1();
         public ActionResult Index()
-        {
-            // Không đổi biến/flow cũ của bạn, chỉ thay cách lấy ds_sale
+        {          
             List<SanPham> ds = new List<SanPham>();
 
-            // Lấy Hot Deals theo cột IsHotDeal (đã thêm trong DB & model)
+            // Lấy Hot Deals theo cột IsHotDeal
             List<SanPham> ds_sale = db.SanPham
                                       .Where(s => s.trangthai == true && s.IsHotDeal == true)
                                       .OrderByDescending(s => s.masp)
                                       .Take(50)
                                       .ToList();
-
-            // Sản phẩm mới như cũ
+           
             List<SanPham> ds_new = db.SanPham
-                                     .Where(s => s.trangthai == true)
-                                     .OrderByDescending(s => s.masp)
-                                     .Take(15)
-                                     .ToList();
+                                      .Where(s => s.trangthai == true)
+                                      .OrderByDescending(s => s.masp)
+                                      .Take(15)
+                                      .ToList();
 
             List<SanPham> ds_pc = db.SanPham
-      .Where(s => s.trangthai == true && s.mahang == 17)
-      .OrderByDescending(s => s.masp)
-      .Take(10)
-      .ToList();
+                                      .Where(s => s.trangthai == true && s.mahang == 17)
+                                      .OrderByDescending(s => s.masp)
+                                      .Take(10)
+                                      .ToList();
             List<SanPham> ds_pc1 = db.SanPham
-      .Where(s => s.trangthai == true && s.mahang == 16)
-      .OrderByDescending(s => s.masp)
-      .Take(10)
-      .ToList();
+                                      .Where(s => s.trangthai == true && s.mahang == 16)
+                                      .OrderByDescending(s => s.masp)
+                                      .Take(10)
+                                      .ToList();
 
             List<HangSP> ds_hang = db.HangSP.ToList();
 
             List<TinTuc> ds_tintuc = db.TinTuc.ToList();
             ViewBag.dstintuc = ds_tintuc;
 
-            ViewBag.sale = ds_sale;   // View dùng ViewBag.sale như cũ
-            ViewBag.dsnew = ds_new;   // View dùng ViewBag.dsnew như cũ
+            ViewBag.sale = ds_sale;   
+            ViewBag.dsnew = ds_new;   
             ViewBag.dspc = ds_pc;
             ViewBag.dspc1 = ds_pc1;
 
@@ -89,10 +87,10 @@ namespace WebApplication17.Controllers
             {
                 // Gửi mail về cho shop
                 WebApplication17.Common.MailHelper.sendEmail(
-                    "TTGShop",                // fromName (hiển thị người gửi)
-                    "Liên hệ từ khách hàng",  // Tiêu đề mail
-                    content,                  // Nội dung mail
-                    "baowibu01@gmail.com"     // Email của shop (mail nhận)
+                    "TTGShop",                
+                    "Liên hệ từ khách hàng",  
+                    content,                  
+                    "baowibu01@gmail.com"     
                 );
 
                 return Json(new { success = true, message = "Gửi liên hệ thành công!" });
@@ -145,6 +143,10 @@ namespace WebApplication17.Controllers
             return View();
         }
         public ActionResult BaoMat()
+        {
+            return View();
+        }
+        public ActionResult TuVanPC()
         {
             return View();
         }

@@ -53,6 +53,9 @@
                                                         case TrangThaiDonHang.ChoXacNhan:
                                                             <span class="text-warning">Chờ xác nhận</span>
                                                             break;
+                                                        case TrangThaiDonHang.DaThanhToan:
+                                                            <span class="text-warning">Đã thanh toán</span>
+                                                            break;
                                                         case TrangThaiDonHang.DangGiao:
                                                             <span class="text-primary">Đang giao</span>
                                                             break;
@@ -65,8 +68,8 @@
                                                     }
                                                 </td>
                                                 <td class="remove-col">
-                                                    <a href="~/DonHangs/ChiTietDonHang/@item.madonhang" class="btn-remove">
-                                                        <ion-icon name="ellipsis-vertical-outline"></ion-icon>
+                                                    <a href="~/DonHangs/ChiTietDonHang/@item.madonhang" class="btn-remove donhangchitiet">
+                                                        <ion-icon name="ellipsis-vertical-outline"></ion-icon>Chi tiết
                                                     </a>
                                                 </td>
                                             </tr>

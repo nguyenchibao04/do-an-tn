@@ -94,12 +94,15 @@
                     <i class="fas fa-sync"></i>
                 </a>
             </form>
+            <button id="btnDeleteMode" class="btn btn-danger mb-2">Xóa đơn hàng</button>
+            <button id="btnDeleteConfirm" class="btn btn-danger mb-2 d-none">Xác nhận xóa</button>
         </div>
 
         <div class="card-body">
             <table class="table table-hover text-center">
                 <thead>
                     <tr>
+                        <th class="d-none select-col">Chọn</th>
                         <th>STT</th>
                         <th>Họ tên</th>
                         <th>Điện thoại</th>
@@ -117,6 +120,14 @@
                         foreach (var item in Model)
                         {
                             <tr>
+                                <td class="select-col d-none">
+                                    @if (item.trangthai == WebApplication17.Models.TrangThaiDonHang.ChoXacNhan
+                                        || item.trangthai == WebApplication17.Models.TrangThaiDonHang.DaHuy)
+
+                                    {
+                                        <input type="checkbox" class="delete-checkbox" value="@item.madonhang" />
+                                    }
+                                </td>
                                 <td>
                                     @i <br />
                                     <small style="color:gray">#@item.madonhang</small> <!-- hiển thị mã sản phẩm -->
@@ -132,6 +143,9 @@
                                     {
                                         case WebApplication17.Models.TrangThaiDonHang.ChoXacNhan:
                                             <span class="text-warning">Chờ xác nhận</span>
+                                            break;
+                                        case WebApplication17.Models.TrangThaiDonHang.DaThanhToan:
+                                            <span class="text-warning">Đã thanh toán</span>
                                             break;
                                         case WebApplication17.Models.TrangThaiDonHang.DangGiao:
                                             <span class="text-primary">Đang giao</span>
@@ -154,10 +168,15 @@
                                         <button class="btn btn-primary btn-sm update-status" data-id="@item.madonhang" data-status="DangGiao">Xác nhận</button>
                                         <button class="btn btn-danger btn-sm cancel-order" data-id="@item.madonhang">Hủy</button>
                                     }
+                                    else if (item.trangthai == WebApplication17.Models.TrangThaiDonHang.DaThanhToan)
+                                    {
+                                        <button class="btn btn-success btn-sm update-status" data-id="@item.madonhang" data-status="DangGiao">Giao hàng</button>
+                                        <button class="btn btn-danger btn-sm cancel-order" data-id="@item.madonhang">Hủy</button>
+                                    }
+
                                     else if (item.trangthai == WebApplication17.Models.TrangThaiDonHang.DangGiao)
                                     {
-                                        <button class="btn btn-success btn-sm update-status" data-id="@item.madonhang" data-status="DaGiao">Đã giao</button>
-                                        <button class="btn btn-danger btn-sm cancel-order" data-id="@item.madonhang">Hủy</button>
+                                        <button class="btn btn-success btn-sm update-status" data-id="@item.madonhang" data-status="DaGiao">Hoàn tất</button>
                                     }
                                     else if (item.trangthai == WebApplication17.Models.TrangThaiDonHang.DaGiao)
                                     {
@@ -195,7 +214,8 @@
 </style>
 
 <script>
-    $(document).ready(function () {
+  $(document).ready(function () {
+
     // Cập nhật trạng thái
     $('.update-status').click(function () {
         var idOrder = $(this).data('id');
@@ -205,13 +225,9 @@
             type: 'POST',
             data: { id: idOrder, status: newStatus },
             success: function (result) {
-                if (result.success) {
-                    window.location.reload();
-                }
+                if (result.success) window.location.reload();
             },
-            error: function () {
-                alert("Có lỗi xảy ra!");
-            }
+            error: function () { alert("Có lỗi xảy ra!"); }
         });
     });
 
@@ -219,23 +235,55 @@
     $('.cancel-order').click(function () {
         var idOrder = $(this).data('id');
         if (!confirm("Bạn có chắc muốn hủy đơn này không?")) return;
-
         $.ajax({
             url: '@Url.Action("CancelOrder", "DonHangs")',
             type: 'POST',
             data: { id: idOrder },
             success: function (result) {
-                if (result.success) {
-                    window.location.reload();
-                } else {
-                    alert(result.message || "Có lỗi xảy ra!");
-                }
+                if (result.success) window.location.reload();
+                else alert(result.message || "Có lỗi xảy ra!");
             },
-            error: function () {
-                alert("Có lỗi xảy ra!");
-            }
+            error: function () { alert("Có lỗi xảy ra!"); }
         });
     });
+
+    // === NÚT XÓA ĐƠN HÀNG ===
+    $('#btnDeleteMode').click(function () {
+        $('.select-col').toggleClass('d-none'); // hiện/ẩn checkbox
+        $('#btnDeleteConfirm').toggleClass('d-none'); // hiện/ẩn nút xác nhận
+    });
+
+    $('#btnDeleteConfirm').click(function () {
+        var selected = [];
+        $('.delete-checkbox:checked').each(function () {
+            selected.push($(this).val());
+        });
+
+        if (selected.length === 0) {
+            alert("Vui lòng chọn đơn hàng để xóa!");
+            return;
+        }
+
+        if (!confirm("Bạn có chắc muốn xóa " + selected.length + " đơn hàng này không?")) return;
+
+        $.ajax({
+            url: '@Url.Action("DeleteMultipleOrders", "DonHangs")',
+            type: 'POST',
+            data: { ids: selected },
+            traditional: true,
+            success: function(result) {
+                if(result.success) {
+                    alert("Xóa thành công!");
+                    window.location.reload();
+                } else {
+                    alert(result.message);
+                }
+            },
+            error: function() { alert("Có lỗi xảy ra!"); }
+        });
+    });
+
 });
+
 
 </script>

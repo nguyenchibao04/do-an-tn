@@ -1,5 +1,4 @@
-﻿@*@model IEnumerable<DoAn.Models.HangSP>*@
-@model PagedList.IPagedList<WebApplication17.Models.HangSP>
+﻿@model PagedList.IPagedList<WebApplication17.Models.HangSP>
 @using PagedList.Mvc;
 <link href="~/Content/PagedList.css" rel="stylesheet" type="text/css" />
 @{
@@ -21,7 +20,6 @@
         </li>
     </ul>
     <ul class="navbar-nav ml-auto">
-        <!-- Navbar Search -->
         <li class="nav-item">
             <a class="nav-link" data-widget="navbar-search" href="#" role="button">
                 <i class="fas fa-search"></i>
@@ -75,11 +73,10 @@
                 </ol>
             </div>
         </div>
-    </div><!-- /.container-fluid -->
+    </div>
 </section>
 
 <section class="content">
-    <!-- Default box -->
     <div class="card">
         <div class="card-header">
             <h3 class="card-title"><b>Danh sách hãng sản phẩm</b></h3>
@@ -122,7 +119,6 @@
                             }
                             <td>
                                 <a href="/admin/hangsps/edit/@item.mahang" class="btn btn-primary">Sửa</a>
-                                @*<a href="/admin/hangsps/delete/@item.mahang" class="btn btn-danger">Xóa</a>*@
                                 <input type="button" value="Xóa" data-id="@item.mahang" class="delete btn btn-danger" />
                             </td>
                         </tr>
@@ -137,13 +133,7 @@
                 }
             </table>
         </div>
-        <!-- /.card-body -->
-        <!--<div class="card-footer">
-
-        </div>-->
-        <!-- /.card-footer-->
     </div>
-    <!-- /.card -->
     <div class="text-center">
         @Html.PagedListPager(Model, page => Url.Action("Index", new { page }))
     </div>
@@ -174,4 +164,5 @@
             }
         });
     });
+
 </script>

@@ -29,7 +29,7 @@ namespace WebApplication17.Controllers
 
         // Sửa thông tin cá nhân
         [HttpPost]
-        public ActionResult UpdateInfor(int id, string hoten, string email, string dienthoai, string tinh, string huyen, string xa, string thon, string diachi)
+        public ActionResult UpdateInfor(int id, string hoten, string email, string dienthoai, string tinh, string huyen, string xa, string diachi)
         {
             var khach = db.KhachHang.Find(id);
             if (khach == null)
@@ -41,7 +41,7 @@ namespace WebApplication17.Controllers
             khach.tinh = tinh;
             khach.huyen = huyen;
             khach.xa = xa;
-            khach.thon = thon;
+            
             khach.diachi = diachi;
 
             db.SaveChanges();

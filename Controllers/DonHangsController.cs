@@ -38,13 +38,9 @@ namespace WebApplication17.Controllers
                                               .Where(s => s.madonhang == id)
                                               .ToList();
             ViewBag.DHCT = listDHCT;
-
-            // Tính phí vận chuyển
-            // Ví dụ: bạn lưu phí vận chuyển trong bảng DonHang
             decimal phiVanChuyen = donHang.phivanchuyen ?? 0;
             ViewBag.PhiVanChuyen = phiVanChuyen;
 
-            // Nếu chưa có, bạn có thể tính theo tỉnh/thành phố
             return View(donHang);
         }
 
@@ -75,14 +71,18 @@ namespace WebApplication17.Controllers
         public ActionResult XacNhan(int id)
         {
             var donHang = db.DonHang.Find(id);
-            if (donHang != null && donHang.trangthai == TrangThaiDonHang.ChoXacNhan)
+            if (donHang == null)
+                return Json(new { success = false, message = "Không tìm thấy đơn hàng" });
+
+            // ✅ Chỉ xác nhận khi đơn hàng đang ở trạng thái "Chờ xác nhận" hoặc "Đã thanh toán"
+            if (donHang.trangthai == TrangThaiDonHang.ChoXacNhan || donHang.trangthai == TrangThaiDonHang.DaThanhToan)
             {
                 donHang.trangthai = TrangThaiDonHang.DangGiao;
                 db.SaveChanges();
-                return Json(new { success = true });
+                return Json(new { success = true, message = "Đơn hàng đã chuyển sang trạng thái Đang giao." });
             }
 
-            return Json(new { success = false });
+            return Json(new { success = false, message = "Không thể xác nhận đơn hàng ở trạng thái hiện tại." });
         }
     }
 }

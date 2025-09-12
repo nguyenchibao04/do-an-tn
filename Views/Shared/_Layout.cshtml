@@ -10,14 +10,16 @@
     <title>TTGShop | PC Cao Cấp | PC Đẹp hiệu năng cao </title>
     <meta name="keywords" content="TTGShop">
     <meta name="description" content="TTGShop">
-    <!-- Plugins CSS File -->
+   
     <link rel="stylesheet" href="~/Content/assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="~/Content/assets/css/plugins/owl-carousel/owl.carousel.css">
-    <!-- Main CSS File -->
+    
     <link rel="stylesheet" href="~/Content/assets/css/style.css">
     <link rel="stylesheet" href="~/Content/assets/css/skins/skin-demo-24.css">
     <link rel="stylesheet" href="~/Content/assets/css/demos/demo-13.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+
     <link href="~/Content/toastr.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/Content/custom.css">
 
@@ -31,7 +33,7 @@
                 <div class="container">
                     <div class="header-left">
                         <a style="color:white"><i class="icon-phone"></i>Hotline: 0123 456 789 - 0384 384 378 * Tư vấn build PC: 0384387478 * Địa chỉ: CS1: 83-85 Thái Hà - Đống Đa - Hà Nội</a>
-                    </div><!-- End .header-left -->
+                    </div>
 
                     <div class="header-right">
                         <ul class="top-menu">
@@ -132,11 +134,31 @@
                             <div class="dropdown-menu @(isHome ? "show" : "")">
                                 <nav class="side-nav">
                                     <ul class="menu-vertical sf-arrows">
-                                        @foreach (var item in ds)
+                                        @{
+                                            var topItems = ds.Take(7).ToList();
+                                            var hiddenItems = ds.Skip(7).ToList();
+                                        }
+                                        @foreach (var item in topItems)
                                         {
                                             <li>
                                                 <a href="@Url.Action("Index", "SanPhams", new { category = item.mahang })">
                                                     @item.tenhang
+                                                </a>
+                                            </li>
+                                        }
+                                        @foreach (var item in hiddenItems)
+                                        {
+                                            <li class="more-item" style="display:none;">
+                                                <a href="@Url.Action("Index", "SanPhams", new { category = item.mahang })">
+                                                    @item.tenhang
+                                                </a>
+                                            </li>
+                                        }
+                                        @if (hiddenItems.Any())
+                                        {
+                                            <li>
+                                                <a href="javascript:void(0);" id="btnShowMore" style="color:orange; font-weight:bold;">
+                                                    Xem thêm
                                                 </a>
                                             </li>
                                         }
@@ -306,6 +328,10 @@ $(document).ready(function () {
             $('.category-dropdown').toggleClass('show');
             $('.category-dropdown .dropdown-menu').toggleClass('show');
         });
+        $("#btnShowMore").click(function () {
+            $(".more-item").slideToggle(); // hiện/ẩn
+            $(this).text($(this).text() === "Xem thêm" ? "Thu gọn" : "Xem thêm");
+        });
 
         // Theo dõi cuộn trang
         $(window).on('scroll', function () {
@@ -331,10 +357,7 @@ $(document).ready(function () {
     <script src="~/Content/assets/js/owl.carousel.min.js"></script>
     <script src="~/Content/assets/js/bootstrap-input-spinner.js"></script>
     <script src="~/Content/assets/js/jquery.plugin.min.js"></script>
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-
-    <script src="~/Content/assets/js/jquery.hoverIntent.min.js"></script>
+    
     <script src="~/Content/assets/js/jquery.waypoints.min.js"></script>
     <script src="~/Content/assets/js/jquery.countdown.min.js"></script>
     <script src="~/Content/assets/js/jquery.magnific-popup.min.js"></script>

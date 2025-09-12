@@ -20,10 +20,9 @@ namespace WebApplication17.Areas.Admin.Controllers
         public ActionResult Index(int? page)
         {
             var hangSanPhams = db.HangSP.ToList();
-            int pageSize = 10; // Số lượng dữ liệu trên mỗi trang
-            int pageNumber = (page ?? 1); // Trang hiện tại, nếu không được cung cấp thì mặc định là trang 1
+            int pageSize = 10; // Số lượng trên mỗi trang
+            int pageNumber = (page ?? 1); // mặc định là trang 1
 
-            // Truy vấn dữ liệu từ nguồn dữ liệu và tạo đối tượng PagedList
             return View(hangSanPhams.ToPagedList(pageNumber, pageSize));
         }
 
@@ -78,24 +77,6 @@ namespace WebApplication17.Areas.Admin.Controllers
             return View(hangSP);
         }
 
-        // GET: Admin/HangSPs/Delete/5
-        //public ActionResult Delete(int? id)
-        //{
-        //    if (id == null)
-        //    {
-        //        return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-        //    }
-        //    HangSP hangSP = db.HangSPs.Find(id);
-        //    if (hangSP == null)
-        //    {
-        //        return HttpNotFound();
-        //    }
-        //    return View(hangSP);
-        //}
-
-        //// POST: Admin/HangSPs/Delete/5
-        //[HttpPost, ActionName("Delete")]
-        //[ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
         {
             List<SanPham> phamList = db.SanPham.Where(sp => sp.mahang == id).ToList();
@@ -117,5 +98,7 @@ namespace WebApplication17.Areas.Admin.Controllers
             }
             base.Dispose(disposing);
         }
+
+
     }
 }

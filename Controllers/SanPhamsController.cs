@@ -40,7 +40,7 @@ namespace WebApplication17.Controllers
             int pageSize = 16;
             int pageNumber = page ?? 1;
 
-            // Lấy dữ liệu cơ bản từ DB, chỉ lọc active, category, brands, giá
+            // Lấy dữ liệu cơ bản từ DB, loc theo hang SP
             var sanPhamsQuery = db.SanPham.Include(s => s.HangSP)
                                          .Where(s => s.trangthai == true);
 
@@ -182,7 +182,7 @@ namespace WebApplication17.Controllers
                 return Json(new { success = false, message = "NotEnoughStock", available = coTheThemToiDa });
             }
 
-            // 👉 Tính giá: (giá gốc sau giảm nếu là HotDeal) + phụ phí option
+            // (giá gốc sau giảm nếu là HotDeal) + phụ phí option
             decimal giaGoc = sp.giaban ?? 0;
             decimal giaBaseSauGiam = (sp.IsHotDeal == true) ? (giaGoc * 0.9m) : giaGoc; // giảm 10% trên base
             decimal giaThemRam = RamPrices.ContainsKey(RamOption) ? RamPrices[RamOption] : 0;

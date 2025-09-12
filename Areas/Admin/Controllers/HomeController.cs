@@ -113,7 +113,7 @@ namespace WebApplication17.Areas.Admin.Controllers
             Session.Clear();
             Session.Abandon();
 
-            return RedirectToAction("Index", "Home"); // về trang chủ
+            return RedirectToAction("Index", "Home"); 
         }
     }
 }

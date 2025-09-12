@@ -68,7 +68,7 @@
                             </div>
 
 
-                            
+
 
                             <h2 class="checkout-title mt-2 mb-2">Sản Phẩm Mua:</h2>
 
@@ -89,7 +89,7 @@
                                         int i = 1;
                                         foreach (var item in dsDHCT)
                                         {
-                                            decimal gia = item.gia ?? 0; // ✅ giá thực tế đã lưu (đã cộng option RAM, SSD)
+                                            decimal gia = item.gia ?? 0; //  giá thực tế đã lưu (đã cộng option RAM, SSD)
                                             int soluong = item.soluong ?? 0;
                                             decimal thanhtien = gia * soluong;
                                             total += thanhtien;
@@ -100,7 +100,7 @@
                                                 <td class="text-left">
                                                     <div>@item.SanPham.tensp</div>
 
-                                                    @* ✅ Thêm cấu hình thêm *@
+
                                                     @if (!string.IsNullOrEmpty(item.CauHinhThem))
                                                     {
                                                         <div style="font-size:13px; color:gray; margin-top:4px;">
@@ -131,6 +131,9 @@
                                 case TrangThaiDonHang.ChoXacNhan:
                                     <button class="btn btn-warning">Chờ xác nhận</button>
                                     break;
+                                case TrangThaiDonHang.DaThanhToan:
+                                    <button class="btn btn-info">Đã thanh toán</button>
+                                    break;
                                 case TrangThaiDonHang.DangGiao:
                                     <button class="btn btn-primary">Đang giao</button>
                                     break;
@@ -142,14 +145,16 @@
                                     break;
                             }
 
-                            <div class="mt-3">
-                                @if (Model.trangthai == TrangThaiDonHang.ChoXacNhan || Model.trangthai == TrangThaiDonHang.DangGiao)
-                                {
-                                    <button class="btn btn-danger" id="btnCancelOrder" data-id="@Model.madonhang">
-                                        Hủy đơn hàng
-                                    </button>
-                                }
-                            </div>
+
+                        <div class="mt-3">
+                            @if (Model.trangthai == TrangThaiDonHang.ChoXacNhan
+|| Model.trangthai == TrangThaiDonHang.DaThanhToan)
+                            {
+                                <button class="btn btn-danger" id="btnCancelOrder" data-id="@Model.madonhang">
+                                    Hủy đơn hàng
+                                </button>
+                            }
+                        </div>
                         </div>
                     </aside>
                 </div>

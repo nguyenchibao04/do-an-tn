@@ -62,12 +62,12 @@ namespace WebApplication17.Areas.Admin.Controllers
                                               .ToList();
             ViewBag.DHCT = listDHCT;
 
-            // Tính phí vận chuyển
-            // Ví dụ: bạn lưu phí vận chuyển trong bảng DonHang
+            
+            // lưu phí vận chuyển trong bảng DonHang
             decimal phiVanChuyen = donHang.phivanchuyen ?? 0;
             ViewBag.PhiVanChuyen = phiVanChuyen;
 
-            // Nếu chưa có, bạn có thể tính theo tỉnh/thành phố
+            
             return View(donHang);
         }
 
@@ -147,7 +147,7 @@ namespace WebApplication17.Areas.Admin.Controllers
             if (donHang == null) return Json(new { success = false });
 
             // Chỉ hủy nếu chưa giao hoặc đang giao
-            if (donHang.trangthai == TrangThaiDonHang.ChoXacNhan || donHang.trangthai == TrangThaiDonHang.DangGiao)
+            if (donHang.trangthai == TrangThaiDonHang.ChoXacNhan || donHang.trangthai == TrangThaiDonHang.DaThanhToan)
             {
                 donHang.trangthai = TrangThaiDonHang.DaHuy;
 
@@ -171,6 +171,29 @@ namespace WebApplication17.Areas.Admin.Controllers
             return Json(new { success = false, message = "Không thể hủy đơn này!" });
         }
 
+        [HttpPost]
+        public JsonResult DeleteMultipleOrders(int[] ids)
+        {
+            if (ids == null || ids.Length == 0)
+                return Json(new { success = false, message = "Không có đơn hàng nào được chọn." });
+
+            foreach (var id in ids)
+            {
+                var donHang = db.DonHang.Find(id);
+                if (donHang == null) continue;
+
+                if (donHang.trangthai != TrangThaiDonHang.ChoXacNhan &&
+                   donHang.trangthai != TrangThaiDonHang.DaHuy) continue;
+
+                var chiTiets = db.DonHangChiTiet.Where(x => x.madonhang == id).ToList();
+                db.DonHangChiTiet.RemoveRange(chiTiets);
+
+                db.DonHang.Remove(donHang);
+            }
+
+            db.SaveChanges();
+            return Json(new { success = true });
+        }
 
 
 

@@ -12,7 +12,8 @@
         ChoXacNhan = 0, // Chờ xác nhận
         DangGiao = 1,   // Đang giao
         DaGiao = 2,     // Khách đã nhận
-        DaHuy = 3     // Đã hủy      
+        DaHuy = 3,     // Đã hủy      
+        DaThanhToan = 4
     }
     [Table("DonHang")]
     public partial class DonHang
